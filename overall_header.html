@@ -20,7 +20,7 @@
 	<meta name="title" content="{SITENAME_TITLE}{PAGE_TITLE}"/>
 	{T_HEAD_STYLESHEET}
 	{CSS}
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/mihaiutss/Extrem-Tutorials@d4119a7/style.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/mihaiutss/Extrem-Tutorials@d2bc79d/style.css">
         <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css"/>
         <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,400italic,700,600italic" rel="stylesheet" type="text/css">
 	<link rel="search" type="application/opensearchdescription+xml" href="/improvedsearch.xml" title="{SITENAME}"/>
@@ -453,31 +453,36 @@
   </li>
   <!--/ switcher -->
   <li>
-    <a href="/web/20180103211015/http://www.extrem-tutorials.com/h13-">
+    <a href="/h2-regulament-general">
       <i class="fa fa-exclamation-triangle"></i> Regulament </a>
   </li>
   <li>
-    <a href="/web/20180103211015/http://www.extrem-tutorials.com/faq">
+    <a href="/faq">
       <i class="fa fa-info-circle"></i> Documentatia forumului </a>
   </li>
   <li>
-    <a href="/web/20180103211015/http://www.extrem-tutorials.com/memberlist">
+    <a href="/memberlist">
       <i class="fa fa-users"></i> Utilizatori </a>
   </li>
   <li>
-    <a href="/web/20180103211015/http://www.extrem-tutorials.com/viewonline">
+    <a href="/viewonline">
       <i class="fa fa-question-circle"></i> Cine este online? </a>
   </li>
 </ul>
 <br>
-<div style="height:1px"></div>
-<div class="module main">
-  <div class="headline-page">
-    <span class="que que-small">
-      <i class="fa fa-comments-o"></i> Ultimele subiecte
-    </span>
-  </div>
+<div style="display:flow-root;">
+  <!-- BEGIN giefmod_index1 -->
+  {giefmod_index1.MODVAR}
+  <!-- BEGIN saut -->
+  <div style="height:{SPACE_ROW}px"></div>
+  <!-- END saut -->
+  <!-- END giefmod_index1 -->
 </div>
+<div class="headline-page">
+  <span class="que que-small"><i class="fa fa-tags"></i> Cuvinte-cheie</span>
+</div>
+<p class="center"><a href="/s/edit" style="font-size: 21px;">edit</a> &nbsp;</p>
+<div style="height:1px"></div>
 </div><!-- /#left -->
 
 <div id="main">
