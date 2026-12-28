@@ -100,16 +100,15 @@ showHiddenMessage = function(id)
 		<!-- BEGIN topicpagination -->
 		<p class="paging">{PAGINATION}</p>
 		<!-- END topicpagination -->
-		<p class="posting">
-			<!-- BEGIN switch_user_authpost -->
-			<a href="{U_POST_NEW_TOPIC}" rel="nofollow"><img src="{POST_IMG}" class="{POST_IMG_CLASS}" alt="{L_POST_NEW_TOPIC}" /></a>&nbsp;&nbsp;
-			<!-- END switch_user_authpost -->
+<p class="posting">
+	<!-- BEGIN switch_user_authpost -->
+	<a class="btn btn-info" href="{U_POST_NEW_TOPIC}" rel="nofollow"><i class="fa fa-plus"></i> Subiect nou</a>
+	<!-- END switch_user_authpost -->
 
-			<!-- BEGIN switch_user_authreply -->
-			<a href="{U_POST_REPLY_TOPIC}"><img src="{REPLY_IMG}" class="i_reply" alt="{L_POST_REPLY_TOPIC}" /></a>
-			<!-- END switch_user_authreply -->
-		</p>
-	</div>
+	<!-- BEGIN switch_user_authreply -->
+	<a class="btn btn-success" href="{U_POST_REPLY_TOPIC}" rel="nofollow"><i class="fa fa-reply"></i> Răspunde</a>
+	<!-- END switch_user_authreply -->
+</p>
 	{POLL_DISPLAY}
 	<div class="main-head clearfix">
 		<p class="h2">
