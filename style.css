@@ -14017,7 +14017,7 @@ section.slider {
   display: block;
   padding: 0 20px;
   text-decoration: none;
-  color: #666;
+  color: #666!important;
   transition: background 0.4s, color .4s;
   -o-transition: background 0.4s, color .4s;
   -ms-transition: background 0.4s, color .4s;
@@ -14062,7 +14062,7 @@ section.slider {
 }
 .sky-mega-menu li:hover > a, .sky-mega-menu li.current > a {
   background: #2d79da;
-  color: #fff;
+  color: #fff!important;
 }
 .sky-mega-menu li:hover > div {
   left: 0;
