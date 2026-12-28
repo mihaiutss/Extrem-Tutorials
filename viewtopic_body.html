@@ -149,7 +149,7 @@ showHiddenMessage = function(id)
 				<div class="body">
 					<div class="time">
 						<i class="fa fa-calendar-o"></i>
-						<span class="green">la data de {postrow.displayed.POST_DATE_NEW}</span>
+						<span class="green"> la data de {postrow.displayed.POST_DATE_NEW}</span>
 					</div>
 					<div class="name">
 						{postrow.displayed.POSTER_NAME}
@@ -191,7 +191,7 @@ showHiddenMessage = function(id)
 						<!-- END switch_signature -->
 					</div>
 					<div class="tools">
-						<i class="fa fa-lock"></i> Adresa IP {postrow.displayed.IP_IMG}
+                                          <i class="fa fa-lock"></i> <a href="/modcp?mode=ip">Adresa IP</a> <!--- {postrow.displayed.IP_IMG} --->
 						{postrow.displayed.THANK_IMG} {postrow.displayed.MULTIQUOTE_IMG} {postrow.displayed.QUOTE_IMG} {postrow.displayed.EDIT_IMG} {postrow.displayed.DELETE_IMG} {postrow.displayed.REPORT_IMG}
 					</div>
 				</div>
@@ -357,3 +357,16 @@ $(resize_images({ 'selector' : '.post-entry .entry-content', 'max_width' : {swit
 <!-- END switch_image_resize -->
 
 <script src="//s7.addthis.com/js/300/addthis_widget.js#pubid=forumotion" type="text/javascript"></script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', function () {
+	var f = document.getElementById('footer');
+	if (!f) { return; }
+	var pb = document.getElementById('page-body');
+	var pf = document.getElementById('page-footer');
+	if (pb && pb.parentNode && pb.contains(f)) {
+		pb.parentNode.insertBefore(f, pb.nextSibling);
+	} else if (pf && pf.parentNode) {
+		pf.parentNode.insertBefore(f, pf);
+	}
+});
+</script>
