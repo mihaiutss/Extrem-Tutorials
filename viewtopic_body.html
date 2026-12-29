@@ -100,15 +100,16 @@ showHiddenMessage = function(id)
 		<!-- BEGIN topicpagination -->
 		<p class="paging">{PAGINATION}</p>
 		<!-- END topicpagination -->
-<p class="posting">
-	<!-- BEGIN switch_user_authpost -->
-	<a class="btn btn-info" href="{U_POST_NEW_TOPIC}" rel="nofollow"><i class="fa fa-plus"></i> Subiect nou</a>
-	<!-- END switch_user_authpost -->
+		<p class="posting">
+			<!-- BEGIN switch_user_authpost -->
+			<a class="btn btn-info" href="{U_POST_NEW_TOPIC}" rel="nofollow"><i class="fa fa-plus"></i> Subiect nou</a>
+			<!-- END switch_user_authpost -->
 
-	<!-- BEGIN switch_user_authreply -->
-	<a class="btn btn-success" href="{U_POST_REPLY_TOPIC}" rel="nofollow"><i class="fa fa-reply"></i> Răspunde</a>
-	<!-- END switch_user_authreply -->
-</p>
+			<!-- BEGIN switch_user_authreply -->
+			<a class="btn btn-success" href="{U_POST_REPLY_TOPIC}" rel="nofollow"><i class="fa fa-reply"></i> Răspunde</a>
+			<!-- END switch_user_authreply -->
+		</p>
+	</div>
 	{POLL_DISPLAY}
 	<div class="main-head clearfix">
 		<p class="h2">
@@ -127,76 +128,178 @@ showHiddenMessage = function(id)
 		</p>
 	</div>
 
-	<div class="main-content topic">
-		<div class="headline-page comments-head"><span class="que que-small"><i class="fa fa-comments"></i> Comentariile utilizatorilor</span></div>
-	<div class="widget-box">
-		<div class="widget-body">
-			<div class="widget-main no-padding">
-				<div class="dialogs ace-scroll">
-					<div class="scroll-content">
-		<!-- BEGIN postrow -->
-			<!-- BEGIN hidden -->
-				<p class="p-hidden">{postrow.hidden.MESSAGE}</p>
-			<!-- END hidden -->
+	<style type="text/css">
+	/* ===== Aspect subiect: Clasic / Modern (Modern = "blog_post", din style.css) ===== */
+	.layout-switch{text-align:right;margin:0 0 8px}
+	.layout-switch .btn{margin-left:6px;cursor:pointer}
+	.layout-switch .btn.active{background:#2d79da;border-color:#2d79da;color:#fff}
+	.paged-head .posting .btn{margin-left:6px}
+	.paged-head .posting .btn:first-child{margin-left:0}
+	/* in Modern, elementele pentru Clasic sunt ascunse */
+	#topic-posts .classic-poster,#topic-posts .classic-subject{display:none}
 
-			<!-- BEGIN displayed -->
-			<div class="itemdiv dialogdiv post--{postrow.displayed.U_POST_ID}"{postrow.displayed.THANK_BGCOLOR} style="{postrow.displayed.DISPLAYABLE_STATE}">
-				<a name="{postrow.displayed.U_POST_ID}" style="position: relative; top: -20px; width: 1px;" id="{postrow.displayed.U_POST_ID}"></a>
-				<div class="user" id="p{postrow.displayed.U_POST_ID}">
-					{postrow.displayed.POSTER_AVATAR}
-				</div>
-				<div class="body">
-					<div class="time">
-						<i class="fa fa-calendar-o"></i>
-						<span class="green"> la data de {postrow.displayed.POST_DATE_NEW}</span>
-					</div>
-					<div class="name">
-						{postrow.displayed.POSTER_NAME}
-						<span class="rank">{postrow.displayed.POSTER_RANK_NEW}</span>
-					</div>
-					<div class="text">
-						<div>{postrow.displayed.MESSAGE}</div>
-						<!-- BEGIN switch_attachments -->
-						<dl class="attachbox">
-							<dt>{postrow.displayed.switch_attachments.L_ATTACHMENTS}</dt>
-							<dd>
-								<!-- BEGIN switch_post_attachments -->
-								<dl class="file">
-									<dt>
-										<img src="{postrow.displayed.switch_attachments.switch_post_attachments.U_IMG}" alt="" />
-										<!-- BEGIN switch_dl_att -->
-										<a class="postlink" href="{postrow.displayed.switch_attachments.switch_post_attachments.switch_dl_att.U_ATTACHMENT}">{postrow.displayed.switch_attachments.switch_post_attachments.switch_dl_att.ATTACHMENT}</a> {postrow.displayed.switch_attachments.switch_post_attachments.switch_dl_att.ATTACHMENT_DEL}
-										<!-- END switch_dl_att -->
-										<!-- BEGIN switch_no_dl_att -->
-										{postrow.displayed.switch_attachments.switch_post_attachments.switch_no_dl_att.ATTACHMENT} {postrow.displayed.switch_attachments.switch_post_attachments.switch_no_dl_att.ATTACHMENT_DEL}
-										<!-- END switch_no_dl_att -->
-									</dt>
-									<!-- BEGIN switch_no_comment -->
-									<dd><em>{postrow.displayed.switch_attachments.switch_post_attachments.switch_no_comment.ATTACHMENT_COMMENT}</em></dd>
-									<!-- END switch_no_comment -->
-									<!-- BEGIN switch_no_dl_att -->
-									<dd><em><strong>{postrow.displayed.switch_attachments.switch_post_attachments.switch_no_dl_att.TEXT_NO_DL}</strong></em></dd>
-									<!-- END switch_no_dl_att -->
-									<dd>({postrow.displayed.switch_attachments.switch_post_attachments.FILE_SIZE}) {postrow.displayed.switch_attachments.switch_post_attachments.NB_DL}</dd>
-								</dl>
-								<!-- END switch_post_attachments -->
-							</dd>
-						</dl>
-						<!-- END switch_attachments -->
-						<div class="clear"></div>
-						<p>{postrow.displayed.EDITED_MESSAGE}</p>
-						<!-- BEGIN switch_signature -->
-						<div class="sig-content">{postrow.displayed.SIGNATURE_NEW}</div>
-						<!-- END switch_signature -->
-					</div>
-					<div class="tools">
-                                          <i class="fa fa-lock"></i> <a href="/modcp?mode=ip">Adresa IP</a> <!--- {postrow.displayed.IP_IMG} --->
-						{postrow.displayed.THANK_IMG} {postrow.displayed.MULTIQUOTE_IMG} {postrow.displayed.QUOTE_IMG} {postrow.displayed.EDIT_IMG} {postrow.displayed.DELETE_IMG} {postrow.displayed.REPORT_IMG}
-					</div>
-				</div>
-			</div>
-			<!-- END displayed -->
-		<!-- END postrow -->
+	/* Modern: articolul blog_post trebuie sa fie mereu vizibil */
+	#topic-posts.layout-modern .blog_post{display:block!important;visibility:visible!important;height:auto!important;margin:0 0 15px}
+	#topic-posts.layout-modern .blog_post .blog_post_info,#topic-posts.layout-modern .blog_post .blogr{display:block;font-size:13px;line-height:1.6;color:#555}
+	#topic-posts.layout-modern .blog_post .frm-buttons2{float:right}
+	#topic-posts.layout-modern .blog_post .tools{display:inline;font-size:12px}
+	#topic-posts.layout-modern .blog_post_info .tools img{width:auto!important;height:auto!important;border:0!important;padding:0!important;vertical-align:middle}
+
+	/* ----- CLASIC: panou autor stanga + mesaj dreapta ----- */
+	#topic-posts.layout-classic .comments-head{display:none}
+	#topic-posts.layout-classic .widget-box{border:0;margin:0;box-shadow:none}
+	#topic-posts.layout-classic .dialogs{padding:0!important}
+	#topic-posts.layout-classic .itemdiv.dialogdiv{display:flex;flex-direction:row-reverse;align-items:stretch;padding:0;min-height:0;font-size:13px;line-height:1.5;border:1px solid #C5D5F1;border-top:0;background:#fff}
+	#topic-posts.layout-classic .itemdiv.dialogdiv:first-child{border-top:1px solid #C5D5F1}
+	#topic-posts.layout-classic .itemdiv.dialogdiv:before,#topic-posts.layout-classic .itemdiv.dialogdiv>.body:before{display:none}
+	#topic-posts.layout-classic .itemdiv>.user,#topic-posts.layout-classic .body>.time,#topic-posts.layout-classic .body>.name{display:none}
+	#topic-posts.layout-classic .dialogdiv br{display:inline}
+	#topic-posts.layout-classic .dialogdiv div{color:#555}
+	#topic-posts.layout-classic .classic-poster{display:block;width:20%;box-sizing:border-box;padding:10px;text-align:center;background:#F8F9FC;border-right:1px solid #C5D5F1;font-size:12px;line-height:1.6;flex:none}
+	#topic-posts.layout-classic .classic-poster .basic-avatar img{max-width:100%;height:auto}
+	#topic-posts.layout-classic .itemdiv.dialogdiv>.body{flex:1;min-width:0;margin:0;border:0;padding:10px 14px;position:relative;display:flex;flex-direction:column}
+	#topic-posts.layout-classic .classic-subject{display:block;border-bottom:1px solid #C5D5F1;margin-bottom:10px;padding-bottom:6px}
+	#topic-posts.layout-classic .body>.tools{position:static;order:5;margin-top:auto;padding-top:10px;border-top:1px dashed #C5D5F1;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px;font-size:12px;line-height:24px}
+	#topic-posts.layout-classic .body>.tools>*{float:none!important;margin:0!important;flex:none!important;max-width:none!important}
+	#topic-posts.layout-classic .body>.tools img{flex:none;max-width:none!important;width:auto!important;height:auto!important}
+	#topic-posts.layout-classic .body>.tools a{white-space:nowrap}
+	#topic-posts.layout-classic .body>.text{font-size:13px}
+	@media (max-width:700px){
+		#topic-posts.layout-classic .itemdiv.dialogdiv{display:block}
+		#topic-posts.layout-classic .classic-poster{width:auto;border-right:0;border-bottom:1px solid #C5D5F1;text-align:left}
+	}
+	</style>
+
+	<div class="main-content topic layout-classic" id="topic-posts">
+		<script type="text/javascript">
+		//<![CDATA[
+		(function () {
+			var l = 'classic';
+			try { l = localStorage.getItem('et_topic_layout') || 'classic'; } catch (e) { }
+			var b = document.getElementById('topic-posts');
+			if (b) { b.className = 'main-content topic layout-' + (l === 'modern' ? 'modern' : 'classic'); }
+		})();
+		//]]>
+		</script>
+		<div class="layout-switch noprint">
+			Aspect:
+			<a class="btn btn-small btn-default" data-layout="classic">Clasic</a>
+			<a class="btn btn-small btn-default" data-layout="modern">Blog</a>
+		</div>
+		<div class="headline-page comments-head"><span class="que que-small"><i class="fa fa-comments"></i> Comentariile utilizatorilor</span></div>
+		<div class="widget-box">
+			<div class="widget-body">
+				<div class="widget-main no-padding">
+					<div class="dialogs ace-scroll">
+						<div class="scroll-content">
+<!-- BEGIN postrow -->
+<!-- BEGIN hidden -->
+							<p class="p-hidden">{postrow.hidden.MESSAGE}</p>
+<!-- END hidden -->
+<!-- BEGIN displayed -->
+							<div class="itemdiv dialogdiv post--{postrow.displayed.U_POST_ID}"{postrow.displayed.THANK_BGCOLOR} style="{postrow.displayed.DISPLAYABLE_STATE}">
+								<a name="{postrow.displayed.U_POST_ID}" style="position: relative; top: -20px; width: 1px;" id="{postrow.displayed.U_POST_ID}"></a>
+								<div class="user" id="p{postrow.displayed.U_POST_ID}">
+									{postrow.displayed.POSTER_AVATAR}
+								</div>
+								<div class="body">
+									<div class="time">
+										<i class="fa fa-calendar-o"></i>
+										<span class="green"> la data de {postrow.displayed.POST_DATE_NEW}</span>
+									</div>
+									<div class="classic-subject">
+										<a href="{postrow.displayed.POST_URL}" class="ico">{postrow.displayed.ICON}{postrow.displayed.POST_SUBJECT}</a> la data de {postrow.displayed.POST_DATE_NEW}
+									</div>
+									<div class="name">
+										{postrow.displayed.POSTER_NAME}
+										<span class="rank">{postrow.displayed.POSTER_RANK_NEW}</span>
+									</div>
+									<div class="text">
+										<!-- BEGIN switch_vote_active -->
+							<div class="vote gensmall">
+<!-- BEGIN switch_vote -->
+								<div class="vote-button"><a href="{postrow.displayed.switch_vote_active.switch_vote.U_VOTE_PLUS}">+</a></div>
+<!-- END switch_vote -->
+<!-- BEGIN switch_bar -->
+								<div class="vote-bar" title="{postrow.displayed.switch_vote_active.L_VOTE_TITLE}">
+<!-- BEGIN switch_vote_plus -->
+									<div class="vote-bar-plus" style="height:{postrow.displayed.switch_vote_active.switch_bar.switch_vote_plus.HEIGHT_PLUS}px;"></div>
+<!-- END switch_vote_plus -->
+<!-- BEGIN switch_vote_minus -->
+									<div class="vote-bar-minus" style="height:{postrow.displayed.switch_vote_active.switch_bar.switch_vote_minus.HEIGHT_MINUS}px;"></div>
+<!-- END switch_vote_minus -->
+								</div>
+<!-- END switch_bar -->
+<!-- BEGIN switch_no_bar -->
+								<div title="{postrow.displayed.switch_vote_active.L_VOTE_TITLE}" class="vote-no-bar">----</div>
+<!-- END switch_no_bar -->
+<!-- BEGIN switch_vote -->
+								<div class="vote-button"><a href="{postrow.displayed.switch_vote_active.switch_vote.U_VOTE_MINUS}">-</a></div>
+<!-- END switch_vote -->
+							</div>
+<!-- END switch_vote_active -->
+										<div>{postrow.displayed.MESSAGE}</div>
+										<!-- BEGIN switch_attachments -->
+							<dl class="attachbox">
+								<dt>{postrow.displayed.switch_attachments.L_ATTACHMENTS}</dt>
+								<dd>
+<!-- BEGIN switch_post_attachments -->
+									<dl class="file">
+										<dt>
+											<img src="{postrow.displayed.switch_attachments.switch_post_attachments.U_IMG}" alt="" />
+<!-- BEGIN switch_dl_att -->
+											<a class="postlink" href="{postrow.displayed.switch_attachments.switch_post_attachments.switch_dl_att.U_ATTACHMENT}">{postrow.displayed.switch_attachments.switch_post_attachments.switch_dl_att.ATTACHMENT}</a> {postrow.displayed.switch_attachments.switch_post_attachments.switch_dl_att.ATTACHMENT_DEL}
+<!-- END switch_dl_att -->
+<!-- BEGIN switch_no_dl_att -->
+											{postrow.displayed.switch_attachments.switch_post_attachments.switch_no_dl_att.ATTACHMENT} {postrow.displayed.switch_attachments.switch_post_attachments.switch_no_dl_att.ATTACHMENT_DEL}
+<!-- END switch_no_dl_att -->
+										</dt>
+<!-- BEGIN switch_no_comment -->
+										<dd><em>{postrow.displayed.switch_attachments.switch_post_attachments.switch_no_comment.ATTACHMENT_COMMENT}</em></dd>
+<!-- END switch_no_comment -->
+<!-- BEGIN switch_no_dl_att -->
+										<dd><em><strong>{postrow.displayed.switch_attachments.switch_post_attachments.switch_no_dl_att.TEXT_NO_DL}</strong></em></dd>
+<!-- END switch_no_dl_att -->
+										<dd>({postrow.displayed.switch_attachments.switch_post_attachments.FILE_SIZE}) {postrow.displayed.switch_attachments.switch_post_attachments.NB_DL}</dd>
+									</dl>
+<!-- END switch_post_attachments -->
+								</dd>
+							</dl>
+<!-- END switch_attachments -->
+										<div class="clear"></div>
+										<p>{postrow.displayed.EDITED_MESSAGE}</p>
+<!-- BEGIN switch_signature -->
+										<div class="sig-content">{postrow.displayed.SIGNATURE_NEW}</div>
+<!-- END switch_signature -->
+									</div>
+									<div class="tools">
+										<i class="fa fa-lock"></i> <a href="/modcp?mode=ip">Adresa IP</a>
+										{postrow.displayed.THANK_IMG} {postrow.displayed.MULTIQUOTE_IMG} {postrow.displayed.QUOTE_IMG} {postrow.displayed.EDIT_IMG} {postrow.displayed.DELETE_IMG} {postrow.displayed.REPORT_IMG}
+									</div>
+								</div>
+								<div class="classic-poster principal">
+									<div class="user-ion">
+										<div class="username">{postrow.displayed.POSTER_NAME}</div>
+										<div class="user-basic-info">
+											<div class="basic-avatar">{postrow.displayed.POSTER_AVATAR}</div>
+											{postrow.displayed.POSTER_RANK_NEW}{postrow.displayed.RANK_IMAGE}
+										</div>
+										<div class="online" style="margin-top:5px;">{postrow.displayed.ONLINE_IMG}</div>
+									</div>
+									<div class="user-gogu">
+<!-- BEGIN profile_field -->
+										{postrow.displayed.profile_field.LABEL}{postrow.displayed.profile_field.CONTENT}{postrow.displayed.profile_field.SEPARATOR}
+<!-- END profile_field -->
+										{postrow.displayed.POSTER_RPG}
+										<div class="contra">
+											{postrow.displayed.PROFILE_IMG} {postrow.displayed.PM_IMG} {postrow.displayed.EMAIL_IMG}<!-- BEGIN contact_field --> {postrow.displayed.contact_field.CONTENT}<!-- END contact_field -->
+										</div>
+									</div>
+								</div>
+							</div>
+<!-- END displayed -->
+<!-- END postrow -->
+						</div>
 					</div>
 				</div>
 			</div>
@@ -204,29 +307,59 @@ showHiddenMessage = function(id)
 	</div>
 	<script type="text/javascript">
 	//<![CDATA[
-	$(function () {
-		/* prima postare (doar pe prima pagina) = articolul "blog_post"; restul raman comentarii */
-		if (/\/t\d+p\d+/.test(window.location.pathname)) { return; }
-		var $box = $('.main-content.topic .widget-box').first();
-		var $first = $('.itemdiv', $box).first();
-		if (!$first.length) { return; }
-		var $b = $('<div class="blog_post"><div class="blog_post_info"></div><div class="resize blogr"></div><div class="ET_like"></div></div>');
-		var $info = $('.blog_post_info', $b);
-		$info.append($('.user', $first).contents());
-		$info.append(' Scris de <strong></strong> in data de <span class="blog-date"></span><span style="float:right;" class="tools"></span>');
-		$('strong', $info).append($('.name', $first).contents());
-		$('.blog-date', $info).text($.trim($('.time span', $first).text()));
-		$('.tools', $info).append($('.tools', $first).contents());
-		$('.blogr', $b).append($('.text', $first).contents());
-		$first.find('a[name]').first().clone().prependTo($b);
-		var $head = $box.prev('.comments-head');
-		($head.length ? $head : $box).before($b);
-		$first.remove();
-		if (!$('.itemdiv', $box).length) { $box.hide(); $head.hide(); }
-	});
+	(function () {
+		var KEY = 'et_topic_layout', layout = 'classic';
+		try { layout = localStorage.getItem(KEY) || 'classic'; } catch (e) { }
+		if (layout !== 'modern') { layout = 'classic'; }
+
+		/* butoanele Clasic / Modern: salveaza alegerea si reincarca pagina */
+		var bs = document.querySelectorAll('.layout-switch .btn');
+		for (var i = 0; i < bs.length; i++) {
+			if (bs[i].getAttribute('data-layout') === layout) { bs[i].className += ' active'; }
+		}
+		document.addEventListener('click', function (e) {
+			var t = e.target;
+			while (t && t !== document && !(t.getAttribute && t.getAttribute('data-layout'))) { t = t.parentNode; }
+			if (!t || t === document || t.className.indexOf('btn') < 0) { return; }
+			e.preventDefault();
+			var nou = t.getAttribute('data-layout');
+			if (nou === layout) { return; }
+			try { localStorage.setItem(KEY, nou); } catch (er) { }
+			window.location.reload();
+		});
+
+		/* Modern: prima postare (doar pe prima pagina) devine articolul "blog_post", ca in tema originala */
+		if (layout !== 'modern' || typeof window.jQuery === 'undefined') { return; }
+		window.jQuery(function ($) {
+			var $box = $('.main-content.topic .widget-box').first();
+			var $head = $box.prev('.comments-head');
+			var $first = $('.itemdiv', $box).first();
+			if ($first.length && !/\/t\d+p\d+/.test(window.location.pathname)) {
+				var pid = $first.find('a[name]').first().attr('name') || '';
+				var $b = $('<div class="blog_post"><div class="blog_post_info"></div><div class="resize blogr"></div><div class="ET_like"></div></div>').attr('id', pid);
+				var $info = $('.blog_post_info', $b);
+				$info.append($('.user', $first).contents());
+				$info.append(' Scris de ');
+				$info.append($('.name', $first).children('a').first().clone());
+				$info.append(' in data de ' + $.trim($('.time span', $first).text()).replace(/^la data de\s*/, ''));
+				$info.append($('<div class="frm-buttons2"></div>').append($('<div class="tools"></div>').append($('.tools', $first).contents())));
+				$('.blogr', $b).append($('.text', $first).contents());
+				$('.ET_like', $b).html('<div class="col-md-2 col-x-span-z"><a rel="nofollow" class="ET_like_button btn btn-success" id="like-post-' + pid + '" post-id="' + pid + '" href="#like"><i class="fa fa-thumbs-up"></i> Imi place</a></div><div class="col-md-8"><div id="ET_like_users"></div></div>');
+				$first.remove();
+				($head.length ? $head : $box).before($b);
+			}
+			/* comentarii: eticheta de rang inaintea avatarului, ca in tema originala (culorile pe rang din style.css) */
+			$('.itemdiv.dialogdiv', $box).each(function () {
+				var $d = $(this), $r = $('.rank', $d).first(), $l = $r.children('.label').first();
+				var $pre = $l.length ? $l.clone() : $('<span class="label"></span>').text($.trim($r.clone().children().remove().end().text()));
+				$d.children('.user').prepend($d.children('a[name]'));
+				$d.prepend($('<br>')).prepend($pre);
+			});
+			if (!$('.itemdiv', $box).length) { $box.hide(); $head.hide(); }
+		});
+	})();
 	//]]>
 	</script>
-	</div>
 
 	<a name="bottomtitle"></a>
 
