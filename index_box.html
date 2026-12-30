@@ -2,7 +2,8 @@
 <!-- BEGIN catrow -->
 	<!-- BEGIN tablehead -->
 	<div class="main-content">
-		<div class="headline-page" id="tcatc{catrow.tablehead.ID}">{catrow.tablehead.L_FORUM}</div>
+		<div class="headline-page"></div>
+          <div class="headline-page" id="tcatc{catrow.tablehead.ID}">{catrow.tablehead.L_FORUM}</div>
 		<div class="mark-all for-wide">
 			<a href="/forum?mark=forums" class="qlabs_tooltip_top qlabs_tooltip_style_3 cursor_pointer">
 				<i class="fa fa-eye"></i>
@@ -21,8 +22,10 @@
 
 	<!-- BEGIN forumrow -->
 				<tr>
-					<td class="tcl" style="padding-right: {catrow.forumrow.INC_LEVEL_RIGHT}; padding-left: {catrow.forumrow.INC_LEVEL_LEFT};">
+                                          <td class="tcl" style="padding-right: {catrow.forumrow.INC_LEVEL_RIGHT}; padding-left: {catrow.forumrow.INC_LEVEL_LEFT};">
 						<h{catrow.forumrow.LEVEL} class="hierarchy"><a href="{catrow.forumrow.U_VIEWFORUM}" class="forumtitle">{catrow.forumrow.FORUM_NAME}</a></h{catrow.forumrow.LEVEL}>
+                                          <br>{catrow.forumrow.FORUM_DESC}
+                                        <!--- <h{catrow.forumrow.LEVEL} class="hierarchy"><a href="{catrow.forumrow.U_VIEWFORUM}" class="forumtitle">{catrow.forumrow.FORUM_NAME}</a></h{catrow.forumrow.LEVEL}> --->
 					</td>
 					<td class="esc mobile-version-cat">
 						<ul>
@@ -49,7 +52,7 @@
 					</td>
 				</tr>
 	<!-- END forumrow -->
-
+                          
 	<!-- BEGIN tablefoot -->
 			</tbody>
 		</table>
@@ -68,18 +71,3 @@
 	</div>
 </div>
 <!-- END switch_forum_images -->
-
-<!-- BEGIN switch_on_index -->
-<div class="main-box clearfix">
-	<ul>
-		<li><a href="{U_TODAY_ACTIVE}">{L_TODAY_ACTIVE}</a></li>
-		<li><a href="{U_TODAY_POSTERS}">{L_TODAY_POSTERS}</a></li>
-		<li><a href="{U_OVERALL_POSTERS}">{L_OVERALL_POSTERS}</a></li>
-	</ul>
-	<!-- BEGIN switch_delete_cookies -->
-	<p class="right">
-		<a href="{switch_on_index.switch_delete_cookies.U_DELETE_COOKIES}" rel="nofollow">{switch_on_index.switch_delete_cookies.L_DELETE_COOKIES}</a>
-	</p>
-	<!-- END switch_delete_cookies -->
-</div>
-<!-- END switch_on_index -->
