@@ -3148,16 +3148,16 @@ li.unread{font-weight:700}
 .sceditor-container textarea{font-family:"Open Sans", Arial, sans-serif!important}
 .sceditor-button-faspoiler,
 .sceditor-button-source{display:none!important}
-.sceditor-button-image div{background:url("https://i39.servimg.com/u/f39/18/74/45/05/add10.png")
-.sceditor-button-flash div{background:url("https://i39.servimg.com/u/f39/18/74/45/05/script10.png")
-.sceditor-button-servimg div{background:url("https://i39.servimg.com/u/f39/18/74/45/05/applic10.png")
-.sceditor-button-fahide div{background:url("https://i39.servimg.com/u/f39/18/74/45/05/fahide10.png")
-.sceditor-button-dailymotion div{background:url("https://i39.servimg.com/u/f39/18/74/45/05/dailym10.png")
-.sceditor-button-youtube div{background:url("https://i39.servimg.com/u/f39/18/74/45/05/youtub10.png")
-.sceditor-button-more div{background:url("https://i39.servimg.com/u/f39/18/74/45/05/dotdot10.png")
-.sceditor-button-fascroll div{background:url("https://i39.servimg.com/u/f39/18/74/45/05/scroll10.png")
-.sceditor-button-fawow div{background:url("https://i39.servimg.com/u/f39/18/74/45/05/wow10.png")
-.sceditor-button-farand div{background:url("https://i39.servimg.com/u/f39/18/74/45/05/rand10.png")
+.sceditor-button-image div{background:url("https://i39.servimg.com/u/f39/18/74/45/05/add10.png")}
+.sceditor-button-flash div{background:url("https://i39.servimg.com/u/f39/18/74/45/05/script10.png")}
+.sceditor-button-servimg div{background:url("https://i39.servimg.com/u/f39/18/74/45/05/applic10.png")}
+.sceditor-button-fahide div{background:url("https://i39.servimg.com/u/f39/18/74/45/05/fahide10.png")}
+.sceditor-button-dailymotion div{background:url("https://i39.servimg.com/u/f39/18/74/45/05/dailym10.png")}
+.sceditor-button-youtube div{background:url("https://i39.servimg.com/u/f39/18/74/45/05/youtub10.png")}
+.sceditor-button-more div{background:url("https://i39.servimg.com/u/f39/18/74/45/05/dotdot10.png")}
+.sceditor-button-fascroll div{background:url("https://i39.servimg.com/u/f39/18/74/45/05/scroll10.png")}
+.sceditor-button-fawow div{background:url("https://i39.servimg.com/u/f39/18/74/45/05/wow10.png")}
+.sceditor-button-farand div{background:url("https://i39.servimg.com/u/f39/18/74/45/05/rand10.png")}
 .stil-actual{float:right;border:1px solid #C5D5F1;border-top:0!important;padding:2px 5px;border-radius:0 0 5px 5px;margin-right:5px;background:#fff;margin-top:-3px;-webkit-touch-callout:none;-webkit-user-select:none;-khtml-user-select:none;-moz-user-select:none;-ms-user-select:none;font-family:"Open Sans", Arial, sans-serif;font-weight:700}
 #editor_skin1 .sceditor-toolbar .sceditor-group,
 #editor_skin3 .sceditor-toolbar .sceditor-group,
