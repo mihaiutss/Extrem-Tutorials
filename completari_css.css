@@ -1,0 +1,308 @@
+/* =====================================================================
+   COMPLETARI pentru style.css  -  lipeste-le la SFARSITUL fisierului
+   (dupa ultima regula). Dupa commit: ia hash-ul nou sau purjeaza cache-ul
+   jsDelivr, apoi Ctrl+F5.
+   ===================================================================== */
+
+
+/* ---------- 1. Widgeturile din subsol (Top lunar / Sondaj / Subiecte active) ---------- */
+/* sondajul nu mai e taiat ([ 148 ] se vede complet) */
+#footer .main-content{width:auto!important;max-width:100%!important}
+/* subsolul sta sub continut, nu langa el */
+#footer{clear:both!important}
+
+
+/* ---------- 2. Linia verticala dintre continut si bara din dreapta ---------- */
+@media only screen and (min-width:1025px){
+  body #left#left{border-left:0!important;border-right:0!important}
+  body #main#main{border-right:1px solid #C5D5F1!important}
+}
+
+
+/* ---------- 3. Latimea paginii ---------- */
+/* Doar pe prima pagina (clasa et-home o pune scriptul din overall_header).
+   Daca vrei latime mare si pe alte pagini, adauga si selectorul lor sau
+   scoate "html.et-home" - dar atunci si profilul devine lat. */
+html.et-home body #wrapper#wrapper{width:96%!important;max-width:none!important}
+
+
+/* ---------- 4. Bannerul de titlu (ex. "Conditii de utilizare a forumului") ---------- */
+/* nu mai iese peste bara din dreapta */
+h1.entry-title.anti-padding{margin-right:0!important}
+
+
+/* ---------- 5. Butoanele din subsolul listei de subiecte ---------- */
+/* spatiu intre "Marcheaza ca citite" / "Urmareste" / "Hai sus!" */
+.main-foot .options .btn{margin-left:6px}
+.main-foot .options .btn:first-child{margin-left:0}
+
+
+/* ---------- 6. Lista de forumuri: coloana "postari" ---------- */
+.table-frms td.esc{padding-right:20px!important}
+.table-frms td.lastpost-cat{min-width:200px}
+
+
+/* ---------- 7. Iconitele din editor (imaginile de pe 2img.net nu mai merg) ---------- */
+/* embed + twemoji -> Font Awesome */
+.sceditor-button-embed div,
+.sceditor-button-twemojifa div{background:none!important;position:relative}
+.sceditor-button-embed div:before,
+.sceditor-button-twemojifa div:before{
+  font-family:FontAwesome;font-size:16px;line-height:20px;color:#555;
+  position:absolute;left:0;right:0;text-align:center}
+.sceditor-button-embed div:before{content:"\f03d"}        /* video-camera */
+body .sceditor-toolbar .sceditor-button-twemojifa div{background:none!important;position:relative}
+body .sceditor-toolbar .sceditor-button-twemojifa div:before{
+  content:"\f118";font-family:FontAwesome;font-size:16px;line-height:20px;color:#555;
+  position:absolute;left:0;right:0;text-align:center}  /* smile-o */
+
+/* spoiler: iconita avea 0x0 */
+.sceditor-toolbar .sceditor-button-faspoiler div{width:16px!important;height:16px!important;display:block!important}
+/* daca spoilerul tot nu se vede (pozitia din sprite e goala), foloseste Font Awesome: */
+/*
+body .sceditor-toolbar .sceditor-button-faspoiler div{background:none!important;position:relative}
+body .sceditor-toolbar .sceditor-button-faspoiler div:before{
+  content:"\f21b";font-family:FontAwesome;font-size:16px;line-height:20px;color:#555;
+  position:absolute;left:0;right:0;text-align:center}
+*/
+
+
+/* ==========================================================
+   LAYOUT #left + #main  (copiat din style.css ORIGINAL, Wayback)
+   Toate sunt în original sub @media (min-width:980px) și mai jos.
+   Dacă le ai deja în style.css de pe GitHub, nu strică să fie duplicate.
+   ========================================================== */
+@media (min-width:980px){
+  #wrapper{padding:0!important}
+  #main-content,#main-content2,.main-content.frm{padding:5px!important}
+  #left{float:right;width:230px;padding:10px}
+  #left + #main{margin-right:250px!important;border-right:1px solid #C5D5F1}
+  #left h4{color:#222!important;border-color:#2d79da}
+  #main-content input[type^="text"],#main-content input[type^="password"],
+  dd textarea.inputbox,#main-content select{max-width:60%!important}
+}
+@media (min-width:927px){
+  #left+#main .entry-title{margin-right:0!important}
+  #left+#main .anti-padding{margin-right:-5px!important}
+}
+@media (min-width:752px) and (max-width:1024px){
+  #left{display:none}
+  #main{width:100%}
+}
+@media only screen and (min-width:50px) and (max-width:940px){
+  #left+#main{margin-right:0!important}
+}
+@media (max-width:700px){
+  #left{width:100%!important;float:left;max-width:95%;border-left:1px solid #C5D5F1}
+  #main{width:100%}
+  #main-content,#content{max-width:927px}
+}
+@media (max-width:984px){
+  #wrapper{position:relative!important}
+  .translation_tool #left{padding:0;border:0!important}
+  .translation_tool #main{border:0!important;padding:8px}
+}
+
+/* ---- Lățimea wrapper-ului ----
+   În original: #skin1 #wrapper{width:96%} există doar pentru body#skin1.
+   La skin2/skin3 wrapper-ul nu primește lățime (de aici ~1120px).
+   Regula pentru asta e deja mai sus (html.et-home ... width:96%), doar pe
+   paginile de forum/index, ca să nu se lărgească profilul. */
+
+
+/* ==========================================================
+   SIDEBAR PE DREAPTA (forțat, pentru desktop)
+   Dacă #left apare tot sus/jos sau pe stânga, regulile de mai sus
+   sunt bătute de altceva (alt CSS din overall_header / script).
+   Varianta de mai jos are prioritate peste orice.
+   ========================================================== */
+@media (min-width:1025px){
+  html body #content:after{content:'';display:table;clear:both}
+  html body #left#left{float:right!important;width:230px!important;max-width:none!important;display:block!important;padding:10px;box-sizing:content-box;border-left:0!important}
+  html body #left#left + #main#main{float:none!important;width:auto!important;margin-right:250px!important;margin-left:0!important;border-right:1px solid #C5D5F1!important;display:block!important}
+}
+
+/* "Marchează toate forumurile ca fiind citite": poziția ochiului e cea din
+   original (.mark-all{float:right;margin-top:-18px;top:-10px} din style.css),
+   nu o mai modificăm. Doar alegem varianta wide/mobile după lățime. */
+@media (min-width:1033px){ .mark-all.for-mobile{display:none!important} .mark-all.for-wide{display:block!important} }
+@media (max-width:1032px){ .mark-all.for-wide{display:none!important} .mark-all.for-mobile{display:block!important} }
+
+/* ---- Tooltip "Marchează toate forumurile ca fiind citite" ----
+   Cauza: body.punbb-forum-software{overflow-x:hidden} taie tot ce iese din
+   fereastră. Când sidebar-ul nu e în dreapta, iconița stă lipită de marginea
+   ferestrei și tooltip-ul (care crește spre dreapta) e tăiat.
+   - Desktop cu sidebar în dreapta (>1024px): rămâne EXACT ca în original
+     (caseta începe din stânga iconiței, 180px, deasupra) - nu modificăm nimic,
+     doar ne asigurăm că nu îl taie niciun părinte.
+   - Sub 1025px (fără sidebar): ancorăm caseta la dreapta iconiței. */
+html body #page-body,html body #content-container,html body #clear-board,
+html body #extrem-tutorials,html body #container,html body #content,
+html body #main,html body #main-content,html body .main-content,
+html body .headline-page,html body .pun{overflow:visible!important}
+
+@media (max-width:1024px){
+  html body .mark-all a.qlabs_tooltip_top > span{left:auto!important;right:-10px!important}
+  html body .mark-all a.qlabs_tooltip_top > span:after{left:auto!important;right:14px!important}
+}
+
+
+/* ==========================================================
+   SPAȚIUL ALB URIAȘ DEASUPRA PRIMEI CATEGORII
+   Cauza: în #main, titlurile (.headline-page etc.) au clear:both. Dacă #main
+   nu e un "bloc izolat" (BFC), clear-ul vede și sidebar-ul #left (float:right)
+   și împinge tot conținutul SUB sidebar. În original #main era izolat
+   (overflow); eu îi dădusem overflow:visible ca să se vadă tooltip-ul.
+   display:flow-root izolează #main FĂRĂ să taie tooltip-ul.
+   ========================================================== */
+html body #main#main{display:flow-root!important}
+html body #main#main .headline-page{clear:none!important}
+
+
+/* ==========================================================
+   #wrapper pe desktop = ca în original (header lipit de marginile albe)
+   Blocul "#wrapper{background:#fff;...padding-left:10px;padding-right:10px}"
+   din style.css e DOAR pentru mobil (@media max-width:700px) - nu-l modifica.
+   Pe desktop originalul are #wrapper{padding:0!important;margin-top:20px}.
+   ========================================================== */
+@media (min-width:980px){
+  html body #wrapper#wrapper{padding:0!important;margin-top:20px!important;margin-bottom:0}
+  html body #wrapper#wrapper > .pun,
+  html body #wrapper#wrapper .header-bf{margin:0!important;padding:0!important}
+}
+
+
+/* ==========================================================
+   Banda albă din dreapta header-ului: .pun avea width 98% (1566px din 1598px)
+   ========================================================== */
+html body #wrapper#wrapper > .pun,
+html body #wrapper#wrapper .header-bf,
+html body #wrapper#wrapper .gradient-leader,
+html body #wrapper#wrapper .drop-down-menu{width:100%!important;max-width:none!important;box-sizing:border-box}
+html body #wrapper#wrapper .maintenance-mode{width:auto!important}
+
+/* Spațiul alb mare: elementele br class="clear"> și div style="clear:both">
+   din #main împingeau conținutul sub sidebar. Cât timp #main nu e izolat
+   (display:flow-root, regula de mai sus), le anulăm direct: */
+html body #main#main > #main-content > br.clear,
+html body #main#main > #main-content > div[style*="clear"],
+html body #main#main > br.clear,
+html body #main#main > .clear{clear:none!important}
+
+
+/* ==========================================================
+   FOOTER de jos (copyright / Powered by) - ca în original
+   Original: text simplu, aliniat stânga, pe fundal #F8F9FC, fără cutie gri
+   și fără legenda "New posts / No new posts / Forum is locked".
+   ========================================================== */
+html body #page-footer{background:#F8F9FC!important;border-top:1px solid #C5D5F1!important;padding:10px 20px 0!important;clear:both}
+html body #page-footer .container,
+html body #page-footer .span12{width:auto!important;max-width:none!important;float:none!important;margin:0!important;padding:0 20px!important}
+html body #page-footer #pun-about{
+  background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;
+  padding:0!important;margin:0!important;text-align:left!important;float:none!important;width:auto!important;
+  font-size:12px;color:#777;line-height:1.5}
+html body #page-footer #pun-about *{text-align:left!important}
+html body #page-footer #pun-about > a,html body #page-footer #pun-about ul{float:none!important}
+html body #page-footer #pun-about li{float:left}
+html body #page-footer #pun-about ul{margin:0;padding:0;list-style:none;display:block;overflow:hidden}
+html body #page-footer #pun-about a{color:#999!important;font-weight:normal!important}
+html body #page-footer #pun-about strong{font-weight:normal!important}
+
+/* legenda de pe index (nu există în original) */
+html body #pun-legend,html body .pun-legend,html body #legenda{display:none!important}
+
+
+/* ==========================================================
+   FOOTER ALBASTRU (widgeturile de jos) pe toată lățimea paginii
+   Cauza: #footer e în interiorul lui #main, care are margin-right:250px
+   (loc pentru sidebar), deci footer-ul se oprește înaintea sidebar-ului.
+   În original e după #container, pe toată lățimea. Fix fără să muți
+   nimic în template: îl lărgim peste marginea rezervată sidebar-ului
+   (250px + 1px bordura #main) și peste padding-ul lui #main-content (5px).
+   Doar când există sidebar (#left + #main), ca să nu depășească pe alte pagini.
+   ========================================================== */
+@media (min-width:980px){
+  html body #left + #main #footer{
+    margin-right:-251px!important;
+    margin-left:-5px!important;
+    width:auto!important;max-width:none!important;
+    position:relative;
+  }
+  html body #left + #main #footer .main-content,
+  html body #left + #main #footer .container{width:auto!important;max-width:100%!important}
+}
+
+
+/* ==========================================================
+   Linia verticală (border-right de la #main) care continua pe lângă
+   și sub footer. În original footer-ul era în afara lui #main, deci
+   linia se oprea deasupra lui. Aici lărgim și #page-footer (cu
+   copyright) peste linie, la fel ca #footer, ca să o acopere.
+   ========================================================== */
+@media (min-width:980px){
+  html body #left + #main #page-footer{
+    margin-right:-251px!important;
+    margin-left:-5px!important;
+    width:auto!important;max-width:none!important;
+    position:relative;z-index:2;
+    box-sizing:border-box;
+  }
+  /* #footer e deja acoperitor; îl punem peste linie */
+  html body #left + #main #footer{z-index:2}
+}
+
+
+/* ==========================================================
+   "Ultimele subiecte" - dimensiuni ca în original
+   Textul era mai mare (14px) decât în original (13px), deci titlurile
+   treceau pe două rânduri. Avatarul rămâne 32px (regula din style.css).
+   ========================================================== */
+#extrem-tutorials .recent-topics .eq{font-size:13px;line-height:1.5}
+#extrem-tutorials .recent-topics .eq a{font-size:13px}
+
+
+/* ==========================================================
+   "Ultimele subiecte": rândurile erau trase spre mijloc (~20px padding
+   în plus pe .main-content) și textul moștenea culoarea albastră.
+   Original: lista lipită de marginile coloanei, textul gri, doar linkurile albastre.
+   ========================================================== */
+html body #left .module .main-content.recent-topics,
+html body #left .recent-topics{
+  padding:0!important;margin:0 0 5px 0!important;
+  background:none!important;border:0!important;box-shadow:inset 0 -1px 0 #222}
+html body #left .recent-topics .eq{padding:5px!important;color:#777!important;border-bottom:1px solid #C5D5F1}
+html body #left .recent-topics .eq a{color:#2d79da}
+/* ==========================================================
+   Ascunde funcția de citat/quote din topicuri
+   ========================================================== */
+blockquote cite {
+    display: none;
+    margin: -8px -8px 8px -8px;
+    padding: 3px;
+    background-image: url("https://2img.net/i/fa/invision/css_img_quote.gif");
+    background-repeat: no-repeat;
+    background-position: top right;
+    font-style: normal;
+    font-size: 11px;
+    background-color: #E4EAF2;
+    color: #000;
+}
+blockquote {
+    padding: 0 0 0 15px;
+    margin: 0 0 20px;
+    border-left: 5px solid #eee;
+    display: none;
+}
+/* ==========================================================
+   Subiect nou și răspunde cu spațiu între ele
+   ========================================================== */
+.paged-head .posting .btn { margin-left: 6px; }
+.paged-head .posting .btn:first-child { margin-left: 0; }
+/* ==========================================================
+   Alte chestii legate de temă
+   ========================================================== */
+#page-body {
+    margin: 0 0px;
+    width: 100%;
+}
