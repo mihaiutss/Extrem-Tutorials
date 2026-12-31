@@ -36,14 +36,6 @@
 <!-- END message_admin_index -->
 
 <!-- BEGIN switch_user_login_form_header -->
-<div class="main">
-<form action="{S_LOGIN_ACTION}" method="post" name="form_login">
-	<div class="user_login_form main-box center">
-		<label><span class="genmed">{L_USERNAME} :</span> <input class="post" type="text" size="10" name="username" /></label> &nbsp;
-		<label><span class="genmed">{L_PASSWORD} :</span> <input class="post" type="password" size="10" name="password" /></label> &nbsp;
-		<label><span class="gensmall">{L_AUTO_LOGIN}</span> <input class="radio" type="checkbox" name="autologin" {AUTOLOGIN_CHECKED} /></label> &nbsp;
-		{S_HIDDEN_FIELDS}<input class="mainoption" type="submit" name="login" value="{L_LOGIN}" />
-
         <!-- BEGIN switch_social_login -->
         <div class="mt10">
             <div class="social_btn">
@@ -111,66 +103,36 @@
 
 	</ul>
 </div>
+<div class="module main footer-widget">
+	<div class="headline-page"><h2><i class="fa fa-users"></i> Top lunar</h2></div>
+	<div class="main-content">
+		<!-- BEGIN POSTER -->
+		<div class="poster-win">{POSTER.NAME}</div>
+		<!-- END POSTER -->
+		<!-- BEGIN NO_MEMBER -->
+		<div class="poster-win">{NO_MEMBER.L_NO_MEMBER}</div>
+		<!-- END NO_MEMBER -->
+	</div>
+</div>
+<div class="module main footer-widget">
+	<div class="headline-page"><h2><i class="fa fa-question-circle"></i> Sondaj</h2></div>
+	<div class="main-content sondaj">
+		<a name="sondage"></a>
+		{POLL_DISPLAY}
+	</div>
+</div>
+<div class="module main footer-widget">
+	<div class="headline-page"><h2><i class="fa fa-bar-chart"></i> Subiectele cele mai active</h2></div>
+	<div class="main-content">
+		<!-- BEGIN TOPIC -->
+		<div class="poster-win"><i class="fa fa-arrow-right"></i> <a href="{TOPIC.LINK}" title="{TOPIC.TITLE}">{TOPIC.NAME}</a></div>
+		<!-- END TOPIC -->
+	</div>
+</div>
 <div id="footer" class="paddingbottom">
 <div class="gradient-effect">
     <div class="container">
-        <div class="row">
-
-            <!-- TOP LUNAR -->
-            <div class="span4">
-                <div class="module main">
-                    <div class="headline-page">
-                        <h2><i class="fa fa-users"></i> Top lunar</h2>
-                    </div>
-                    <div class="main-content">
-                        <div class="poster-win"><a href="#">Emanueltutorials</a></div>
-                        <div class="poster-win"><a href="#">Madross</a></div>
-                        <div class="poster-win"><a href="#">MihaiExtremTutorials</a></div>
-                        <div class="poster-win"><a href="#">BebeZEW</a></div>
-                        <div class="poster-win"><a href="#">kresk0va^</a></div>
-                        <div class="poster-win"><a href="#">RyNo</a></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- SONDAJ -->
-            <div class="span4">
-                <div class="module main">
-                    <div class="headline-page">
-                        <h2><i class="fa fa-question-circle"></i> Sondaj</h2>
-                    </div>
-                    <div class="main-content sondaj">
-                        <p><b>Va place forumu nostru?</b></p>
-                        <dl style="display:flex;justify-content:space-between;margin:0;padding:10px 0 11px;"><dt style="font-weight:400"><label>Imi place</label></dt><dd style="margin:0">74% [ 148 ]</dd></dl>
-                        <dl style="display:flex;justify-content:space-between;margin:0;padding:10px 0 11px;"><dt style="font-weight:400"><label>Mai trebuie lucrat la el</label></dt><dd style="margin:0">9% [ 18 ]</dd></dl>
-                        <dl style="display:flex;justify-content:space-between;margin:0;padding:10px 0 11px;"><dt style="font-weight:400"><label>Nu imi place</label></dt><dd style="margin:0">17% [ 33 ]</dd></dl>
-                        <p style="margin:20px 0 0">Total voturi : 199</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- SUBIECTELE CELE MAI ACTIVE -->
-            <div class="span4">
-                <div class="module main">
-                    <div class="headline-page">
-                        <h2><i class="fa fa-bar-chart"></i> Subiectele cele mai active</h2>
-                    </div>
-                    <div class="main-content">
-                        <div class="poster-win"><i class="fa fa-arrow-right"></i> <a href="#">[ro]Animate IPB Theme</a></div>
-                        <div class="poster-win"><i class="fa fa-arrow-right"></i> <a href="#">Wireless ipb theme [punBB]</a></div>
-                        <div class="poster-win"><i class="fa fa-arrow-right"></i> <a href="#">Emanuel Tutorials Theme</a></div>
-                        <div class="poster-win"><i class="fa fa-arrow-right"></i> <a href="#">Ipb Counter-strike Special FG</a></div>
-                        <div class="poster-win"><i class="fa fa-arrow-right"></i> <a href="#">SG Blue - O tema pentru forumurile de gaming.</a></div>
-                        <div class="poster-win"><i class="fa fa-arrow-right"></i> <a href="#">Tabel Anunt Global</a></div>
-                        <div class="poster-win"><i class="fa fa-arrow-right"></i> <a href="#">Sliding Menu Bar V5</a></div>
-                        <div class="poster-win"><i class="fa fa-arrow-right"></i> <a href="#">Tema InvataUsor</a></div>
-                        <div class="poster-win"><i class="fa fa-arrow-right"></i> <a href="#">Simple &amp; Sexy Template</a></div>
-                        <div class="poster-win"><i class="fa fa-arrow-right"></i> <a href="#">Creatii Grafice - Bogdan</a></div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
+        <div class="row"></div>
     </div>
 </div>
 </div>
@@ -192,6 +154,21 @@
     </div>
   </div>
 </div>
+<script type="text/javascript">
+//<![CDATA[
+document.addEventListener('DOMContentLoaded', function () {
+	var row = document.querySelector('#footer .row');
+	var ws = document.querySelectorAll('.footer-widget');
+	if (!row || !ws.length) { return; }
+	for (var i = 0; i < ws.length; i++) {
+		var c = document.createElement('div');
+		c.className = 'span4';
+		row.appendChild(c);
+		c.appendChild(ws[i]);
+	}
+});
+//]]>
+</script>
 <!-- END disable_viewonline -->
 
 <!-- BEGIN switch_user_login_form_footer -->
