@@ -103,32 +103,6 @@
 
 	</ul>
 </div>
-<div class="module main footer-widget">
-	<div class="headline-page"><h2><i class="fa fa-users"></i> Top lunar</h2></div>
-	<div class="main-content">
-		<!-- BEGIN POSTER -->
-		<div class="poster-win">{POSTER.NAME}</div>
-		<!-- END POSTER -->
-		<!-- BEGIN NO_MEMBER -->
-		<div class="poster-win">{NO_MEMBER.L_NO_MEMBER}</div>
-		<!-- END NO_MEMBER -->
-	</div>
-</div>
-<div class="module main footer-widget">
-	<div class="headline-page"><h2><i class="fa fa-question-circle"></i> Sondaj</h2></div>
-	<div class="main-content sondaj">
-		<a name="sondage"></a>
-		{POLL_DISPLAY}
-	</div>
-</div>
-<div class="module main footer-widget">
-	<div class="headline-page"><h2><i class="fa fa-bar-chart"></i> Subiectele cele mai active</h2></div>
-	<div class="main-content">
-		<!-- BEGIN TOPIC -->
-		<div class="poster-win"><i class="fa fa-arrow-right"></i> <a href="{TOPIC.LINK}" title="{TOPIC.TITLE}">{TOPIC.NAME}</a></div>
-		<!-- END TOPIC -->
-	</div>
-</div>
 <div id="footer" class="paddingbottom">
 <div class="gradient-effect">
     <div class="container">
@@ -160,11 +134,17 @@ document.addEventListener('DOMContentLoaded', function () {
 	var row = document.querySelector('#footer .row');
 	var ws = document.querySelectorAll('.footer-widget');
 	if (!row || !ws.length) { return; }
+	var parents = [];
 	for (var i = 0; i < ws.length; i++) {
+		var p = ws[i].parentNode;
+		if (parents.indexOf(p) < 0) { parents.push(p); }
 		var c = document.createElement('div');
 		c.className = 'span4';
 		row.appendChild(c);
 		c.appendChild(ws[i]);
+	}
+	for (var j = 0; j < parents.length; j++) {
+		if (!parents[j].querySelector('.module')) { parents[j].style.display = 'none'; }
 	}
 });
 //]]>
