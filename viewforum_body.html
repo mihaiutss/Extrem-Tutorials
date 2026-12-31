@@ -1,169 +1,148 @@
-<!-- BEGIN switch_user_logged_in -->
-<div id="pun-visit" class="clearfix">
-	<ul>
-        <!-- BEGIN show_plus_menu -->
-		<li>
-				<script type="text/javascript">//<![CDATA[
-				var url_newposts = '{U_NEWPOSTS_JS_PLUS_MENU}';
-				var url_egosearch = '{U_EGOSEARCH_JS_PLUS_MENU}';
-				var url_unanswered = '{U_UNANSWERED_JS_PLUS_MENU}';
-				var url_watchsearch = '{U_WATCHSEARCH_JS_PLUS_MENU}';
-				insert_plus_menu_new('f{FORUM_ID}&amp;f={FORUM_ID}','{JS_SESSION_ID}', {JS_AUTH_FAVOURITES});
-			//]]>
-			</script>
-		</li>
-        <!-- END show_plus_menu -->
-			<li><a href="{U_SEARCH_NEW}">{L_SEARCH_NEW}</a></li>
-			<li><a href="{U_SEARCH_SELF}">{L_SEARCH_SELF}</a></li>
-			<li><a href="{U_MARK_READ}">{L_MARK_TOPICS_READ}</a></li>
-	</ul>
-	<p>{LOGGED_AS}. {LAST_VISIT_DATE}</p>
-</div>
-<!-- END switch_user_logged_in -->
-<!-- BEGIN switch_user_logged_out -->
-<div id="pun-visit">
-	<p>{L_NOT_CONNECTED} {L_LOGIN_REGISTER}</p>
-</div>
-<!-- END switch_user_logged_out -->
+<!-- BEGIN topics_list_box -->
+<!-- BEGIN row -->
+<!-- BEGIN header_table -->
+	<!-- BEGIN multi_selection -->
+		<script type="text/javascript">
+		function check_uncheck_main_{topics_list_box.row.header_table.BOX_ID}() {
+			var all_checked = true;
+			for (i = 0; (i < document.{topics_list_box.FORMNAME}.elements.length) && all_checked; i++) {
+			if (document.{topics_list_box.FORMNAME}.elements[i].name == '{topics_list_box.FIELDNAME}[]{topics_list_box.row.header_table.BOX_ID}') {
+				all_checked = document.{topics_list_box.FORMNAME}.elements[i].checked;
+			}
+			}
+			document.{topics_list_box.FORMNAME}.all_mark_{topics_list_box.row.header_table.BOX_ID}.checked = all_checked;
+		}
+		function check_uncheck_all_{topics_list_box.row.header_table.BOX_ID}() {
+			for (i = 0; i < document.{topics_list_box.FORMNAME}.length; i++) {
+			if (document.{topics_list_box.FORMNAME}.elements[i].name == '{topics_list_box.FIELDNAME}[]{topics_list_box.row.header_table.BOX_ID}') {
+				document.{topics_list_box.FORMNAME}.elements[i].checked = document.{topics_list_box.FORMNAME}.all_mark_{topics_list_box.row.header_table.BOX_ID}.checked;
+			}
+			}
+		}
+		</script>
+	<!-- END multi_selection -->
 
-{BOARD_INDEX}
-
-<div class="pun-crumbs">
-	<p class="crumbs"><a href="{U_INDEX}"><span>{L_INDEX}</span></a><strong>{NAV_CAT_DESC}</strong></p>
-</div>
-
-<div class="main paged">
-	<div class="paged-head clearfix">
-		<p class="paging">{PAGINATION}</p>
-		<!-- BEGIN switch_user_authpost -->
-		<p class="posting"><a href="{U_POST_NEW_TOPIC}" accesskey="n" rel="nofollow"><img src="{POST_IMG}" class="{POST_IMG_ID}" alt="{L_POST_NEW_TOPIC}" /></a></p>
-		<!-- END switch_user_authpost -->
+	<div class="main-head">
+		<!-- BEGIN multi_selection -->
+		<input onclick="check_uncheck_all_{topics_list_box.row.header_table.BOX_ID}();" type="checkbox" name="all_mark_{topics_list_box.row.header_table.BOX_ID}" value="0" />
+		<!-- END multi_selection -->
+		<h1 class="page-title">{topics_list_box.row.L_TITLE} [{topics_list_box.row.COUNT_TOTAL_TOPICS}]</h1>
 	</div>
+	<table class="table alltopicsinc">
+		<tbody class="statused">
+<!-- END header_table -->
 
-	{TOPICS_LIST_BOX}
+<!-- BEGIN header_row -->
+<strong>{topics_list_box.row.L_TITLE}</strong>
+<!-- END header_row -->
 
-	<div class="paged-foot clearfix">
-		<p class="paging">{PAGINATION}</p>
-		<!-- BEGIN switch_user_authpost -->
-		<p class="posting"><a href="{U_POST_NEW_TOPIC}" accesskey="n" rel="nofollow"><img src="{POST_IMG}" class="{POST_IMG_ID}" alt="{L_POST_NEW_TOPIC}" /></a></p>
-		<!-- END switch_user_authpost -->
+<!-- BEGIN topic -->
+	<!-- BEGIN table_sticky -->
+		</tbody>
+	</table>
+	<div class="main-head">
+		<h2>{topics_list_box.row.topic.table_sticky.L_TITLE} [{topics_list_box.row.topic.table_sticky.COUNT_TOTAL_TOPICS}]</h2>
 	</div>
+	<table class="table alltopicsinc">
+		<tbody class="statused">
+	<!-- END table_sticky -->
+			<tr>
+				<td class="tcl tdtopics<!-- BEGIN line_sticky --> sticky-separator<!-- END line_sticky -->" alt="">
+					<div class="popular"><img src="{topics_list_box.row.TOPIC_FOLDER_IMG}" alt="{topics_list_box.row.L_TOPIC_FOLDER_ALT}" /><span class="label label-warning">Subiect popular</span></div>
+					<img src="{topics_list_box.row.TOPIC_FOLDER_IMG}" alt="{topics_list_box.row.L_TOPIC_FOLDER_ALT}" class="nuafisa" /><span class="label label-info">Mesaje noi</span><span class="label label-error">Topic blocat</span><span class="participate">{topics_list_box.row.PARTICIPATE_POST_IMG}<span class="label label-success">Ai postat in acest subiect</span></span>
+					<!-- BEGIN single_selection -->
+					<input type="radio" name="{topics_list_box.FIELDNAME}" value="{topics_list_box.row.FID}" {topics_list_box.row.L_SELECT} />&nbsp;
+					<!-- END single_selection -->
+					{topics_list_box.row.NEWEST_POST_IMG}
+					{topics_list_box.row.TOPIC_TYPE}
+					<a class="topictitle" href="{topics_list_box.row.U_VIEW_TOPIC}">{topics_list_box.row.ICON}<span></span>{topics_list_box.row.TOPIC_TITLE}</a>&nbsp;
+					{topics_list_box.row.GOTO_OPEN} {topics_list_box.row.GOTO_PAGE_NEW} {topics_list_box.row.GOTO_CLOSE}&nbsp;<br />
+					<span style="font-size: 11px">Topic initiat de: <span class="topicauth">{topics_list_box.row.TOPIC_AUTHOR}</span></span>
+					<!-- BEGIN switch_description -->
+					<br />
+					&nbsp;{topics_list_box.row.topic.switch_description.TOPIC_DESCRIPTION}
+					<!-- END switch_description -->
+				</td>
+				<td class="esc mobile-version-cat<!-- BEGIN line_sticky --> sticky-separator<!-- END line_sticky -->" style="width: 13%;">
+					<ul>
+						<li><b>{topics_list_box.row.REPLIES}</b> replici</li>
+						<li><b>{topics_list_box.row.VIEWS}</b> vizite</li>
+					</ul>
+				</td>
+				<td class="mobile-version-cat lastpost-cat<!-- BEGIN line_sticky --> sticky-separator<!-- END line_sticky -->" style="width: 19%;">
+					<!-- BEGIN avatar -->
+					<span class="lastpost-avatar">{topics_list_box.row.topic.avatar.LAST_POST_AVATAR}</span>
+					<!-- END avatar -->
+					la data de {topics_list_box.row.LAST_POST_TIME} Scris de {topics_list_box.row.LAST_POST_AUTHOR} {topics_list_box.row.LAST_POST_IMG}
+				</td>
+				<!-- BEGIN multi_selection -->
+				<td><input onclick="javascript:check_uncheck_main_{topics_list_box.row.BOX_ID}();" type="checkbox" name="{topics_list_box.FIELDNAME}[]{topics_list_box.row.BOX_ID}" value="{topics_list_box.row.FID}" {topics_list_box.row.L_SELECT} /></td>
+				<!-- END multi_selection -->
+			</tr>
+<!-- END topic -->
+<!-- BEGIN no_topics -->
+			<tr>
+				<td class="tcl" colspan="4"><strong>{topics_list_box.row.L_NO_TOPICS}</strong></td>
+			</tr>
+<!-- END no_topics -->
 
-</div>
-<style>
-/* viewforum - caseta de jos (navigatori / moderatori / permisiuni) */
-#pun-info{margin:15px 0}
-#pun-info .main-content{background:#F4F6FB;border:1px solid #C5D5F1;padding:10px 12px;font-size:12px;color:#666;overflow:hidden}
-#pun-info #stats p.right{float:right;margin:0}
-#pun-info #stats{overflow:hidden}
-#pun-info #onlinelist p{margin:6px 0 0}
-</style>
-
-<div id="pun-info" class="main">
-	<div class="main-content">
-		<div id="stats">
-			<p class="right">{L_MODERATOR} : {MODERATORS}</p>
-			{LOGGED_IN_USER_LIST}
-		</div>
-		<div id="onlinelist">
-			<p>{L_TABS_PERMISSIONS} <br />{S_AUTH_LIST}</p>
-		</div>
+<!-- BEGIN bottom -->
+		</tbody>
+	</table>
+	<div class="main-foot clearfix" style="height: 30px;">
+		<p class="options right mobile-version-cat">
+                <a class="btn btn-info btn-small" href=""></a>
+                <a class="btn btn-info btn-small" href="?watch=forum">Urmareste subiectele acestui forum</a>
+		<a class="btn btn-info btn-small" href="#top">Hai sus!</a>
+		</p>
 	</div>
-</div>
-
-<!-- BEGIN switch_legend -->
-<ul class="pun-legend">
-	<li><img src="{FOLDER_NEW_IMG}" alt="{L_FOLDER_NEW_IMG}" />&nbsp;{L_FOLDER_NEW_IMG}</li>
-	<li><img src="{FOLDER_HOT_NEW_IMG}" alt="{L_FOLDER_HOT_NEW_IMG}" />&nbsp;{L_FOLDER_HOT_NEW_IMG}</li>
-	<li><img src="{FOLDER_LOCKED_NEW_IMG}" alt="{L_FOLDER_LOCKED_NEW_IMG}" />&nbsp;{L_FOLDER_LOCKED_NEW_IMG}</li>
-</ul>
-<ul class="pun-legend">
-	<li><img src="{FOLDER_IMG}" alt="{L_FOLDER_IMG}" />&nbsp;{L_FOLDER_IMG}</li>
-	<li><img src="{FOLDER_HOT_IMG}" alt="{L_FOLDER_HOT_IMG}" />&nbsp;{L_FOLDER_HOT_IMG}</li>
-	<li><img src="{FOLDER_LOCKED_IMG}" alt="{L_FOLDER_LOCKED_IMG}" />&nbsp;{L_FOLDER_LOCKED_IMG}</li>
-</ul>
-<ul class="pun-legend">
-	<li><img src="{FOLDER_ANNOUNCE_IMG}" alt="{L_FOLDER_ANNOUNCE_IMG}" />&nbsp;{L_FOLDER_ANNOUNCE_IMG}</li>
-	<li><img src="{FOLDER_STICKY_IMG}" alt="{L_FOLDER_STICKY_IMG}" />&nbsp;{L_FOLDER_STICKY_IMG}</li>
-	<li><img src="{FOLDER_GLOBAL_ANNOUNCE_IMG}" alt="{L_FOLDER_GLOBAL_ANNOUNCE_IMG}" />&nbsp;{L_FOLDER_GLOBAL_ANNOUNCE_IMG}</li>
-</ul>
-<!-- END switch_legend -->
-
 <div id="footer" class="paddingbottom">
 <div class="gradient-effect">
     <div class="container">
-        <div class="row">
-
-            <!-- TOP LUNAR -->
-            <div class="span4">
-                <div class="module main">
-                    <div class="headline-page">
-                        <h2><i class="fa fa-users"></i> Top lunar</h2>
-                    </div>
-                    <div class="main-content">
-                        <div class="poster-win"><a href="#">Emanueltutorials</a></div>
-                        <div class="poster-win"><a href="#">Madross</a></div>
-                        <div class="poster-win"><a href="#">MihaiExtremTutorials</a></div>
-                        <div class="poster-win"><a href="#">BebeZEW</a></div>
-                        <div class="poster-win"><a href="#">kresk0va^</a></div>
-                        <div class="poster-win"><a href="#">RyNo</a></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- SONDAJ -->
-            <div class="span4">
-                <div class="module main">
-                    <div class="headline-page">
-                        <h2><i class="fa fa-question-circle"></i> Sondaj</h2>
-                    </div>
-                    <div class="main-content sondaj">
-                        <p><b>Va place forumu nostru?</b></p>
-                        <dl style="display:flex;justify-content:space-between;margin:0;padding:10px 0 11px;"><dt style="font-weight:400"><label>Imi place</label></dt><dd style="margin:0">74% [ 148 ]</dd></dl>
-                        <dl style="display:flex;justify-content:space-between;margin:0;padding:10px 0 11px;"><dt style="font-weight:400"><label>Mai trebuie lucrat la el</label></dt><dd style="margin:0">9% [ 18 ]</dd></dl>
-                        <dl style="display:flex;justify-content:space-between;margin:0;padding:10px 0 11px;"><dt style="font-weight:400"><label>Nu imi place</label></dt><dd style="margin:0">17% [ 33 ]</dd></dl>
-                        <p style="margin:20px 0 0">Total voturi : 199</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- SUBIECTELE CELE MAI ACTIVE -->
-            <div class="span4">
-                <div class="module main">
-                    <div class="headline-page">
-                        <h2><i class="fa fa-bar-chart"></i> Subiectele cele mai active</h2>
-                    </div>
-                    <div class="main-content">
-                        <div class="poster-win"><i class="fa fa-arrow-right"></i> <a href="#">[ro]Animate IPB Theme</a></div>
-                        <div class="poster-win"><i class="fa fa-arrow-right"></i> <a href="#">Wireless ipb theme [punBB]</a></div>
-                        <div class="poster-win"><i class="fa fa-arrow-right"></i> <a href="#">Emanuel Tutorials Theme</a></div>
-                        <div class="poster-win"><i class="fa fa-arrow-right"></i> <a href="#">Ipb Counter-strike Special FG</a></div>
-                        <div class="poster-win"><i class="fa fa-arrow-right"></i> <a href="#">SG Blue - O tema pentru forumurile de gaming.</a></div>
-                        <div class="poster-win"><i class="fa fa-arrow-right"></i> <a href="#">Tabel Anunt Global</a></div>
-                        <div class="poster-win"><i class="fa fa-arrow-right"></i> <a href="#">Sliding Menu Bar V5</a></div>
-                        <div class="poster-win"><i class="fa fa-arrow-right"></i> <a href="#">Tema InvataUsor</a></div>
-                        <div class="poster-win"><i class="fa fa-arrow-right"></i> <a href="#">Simple &amp; Sexy Template</a></div>
-                        <div class="poster-win"><i class="fa fa-arrow-right"></i> <a href="#">Creatii Grafice - Bogdan</a></div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
+        <div class="row"></div>
     </div>
 </div>
 </div>
-
+<div id="page-footer">
+  <div class="container">
+    <div class="span12">
+      <div id="pun-about" class="clearfix">
+        Copyright © 2011-2017 <a href="/">Extrem Tutorials</a>. All right reserved.<br>
+        <ul>
+          <li>Powered by <a href="http://punbb.informer.com" rel="nofollow">PunBB</a> © Forum Software |&nbsp;<a href="/contact">Contact</a> |&nbsp;</li>
+          <li class="fm-links">
+            <span class="gensmall">©</span>
+            <a href="https://www.forumgratuit.ro/punbb" target="_blank">PunBB</a>&nbsp;|&nbsp;<a name="bottom" href="/contact" rel="nofollow">Contact</a>&nbsp;|&nbsp;<a href="/abuse?page=%2F&amp;report=1" rel="nofollow">Semnaleaza un abuz</a>
+          </li>
+        </ul>
+      </div>
+      <br>
+      <p class="center"><strong></strong></p>
+    </div>
+  </div>
+</div>
 <script type="text/javascript">
-/* muta banda cu widget-uri sub coloana principala si sidebar, pe toata latimea wrapper-ului (ca in original) */
+//<![CDATA[
 document.addEventListener('DOMContentLoaded', function () {
-	var f = document.getElementById('footer');
-	if (!f) { return; }
-	var pb = document.getElementById('page-body');
-	var pf = document.getElementById('page-footer');
-	if (pb && pb.parentNode && pb.contains(f)) {
-		pb.parentNode.insertBefore(f, pb.nextSibling);      // dupa #page-body (sub coloana si sidebar)
-	} else if (pf && pf.parentNode) {
-		pf.parentNode.insertBefore(f, pf);                  // sau inainte de copyright
+	var row = document.querySelector('#footer .row');
+	var ws = document.querySelectorAll('.footer-widget');
+	if (!row || !ws.length) { return; }
+	var parents = [];
+	for (var i = 0; i < ws.length; i++) {
+		var p = ws[i].parentNode;
+		if (parents.indexOf(p) < 0) { parents.push(p); }
+		var c = document.createElement('div');
+		c.className = 'span4';
+		row.appendChild(c);
+		c.appendChild(ws[i]);
+	}
+	for (var j = 0; j < parents.length; j++) {
+		if (!parents[j].querySelector('.module')) { parents[j].style.display = 'none'; }
 	}
 });
+//]]>
 </script>
+<!-- END bottom -->
+<!-- BEGIN spacer --><br /><!-- END spacer -->
+<!-- END row -->
+<!-- END topics_list_box -->
