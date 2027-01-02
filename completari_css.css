@@ -319,7 +319,7 @@ blockquote {
    Ascundere pun-crumbs și paged-head clearfix
    ========================================================== */
 .pun-crumbs {
-  display: none !important;
+  display: flow-root !important;
 }
 .paged-head.clearfix {
   display: flow-root !important;
