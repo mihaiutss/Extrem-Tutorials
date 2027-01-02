@@ -1,101 +1,86 @@
-<!-- BEGIN topics_list_box -->
-<!-- BEGIN row -->
-<!-- BEGIN header_table -->
-	<!-- BEGIN multi_selection -->
-		<script type="text/javascript">
-		function check_uncheck_main_{topics_list_box.row.header_table.BOX_ID}() {
-			var all_checked = true;
-			for (i = 0; (i < document.{topics_list_box.FORMNAME}.elements.length) && all_checked; i++) {
-			if (document.{topics_list_box.FORMNAME}.elements[i].name == '{topics_list_box.FIELDNAME}[]{topics_list_box.row.header_table.BOX_ID}') {
-				all_checked = document.{topics_list_box.FORMNAME}.elements[i].checked;
-			}
-			}
-			document.{topics_list_box.FORMNAME}.all_mark_{topics_list_box.row.header_table.BOX_ID}.checked = all_checked;
-		}
-		function check_uncheck_all_{topics_list_box.row.header_table.BOX_ID}() {
-			for (i = 0; i < document.{topics_list_box.FORMNAME}.length; i++) {
-			if (document.{topics_list_box.FORMNAME}.elements[i].name == '{topics_list_box.FIELDNAME}[]{topics_list_box.row.header_table.BOX_ID}') {
-				document.{topics_list_box.FORMNAME}.elements[i].checked = document.{topics_list_box.FORMNAME}.all_mark_{topics_list_box.row.header_table.BOX_ID}.checked;
-			}
-			}
-		}
-		</script>
-	<!-- END multi_selection -->
+<!-- BEGIN switch_user_logged_in -->
+<div id="pun-visit" class="clearfix">
+	<ul>
+        <!-- BEGIN show_plus_menu -->
+		<li>
+				<script type="text/javascript">//<![CDATA[
+				var url_newposts = '{U_NEWPOSTS_JS_PLUS_MENU}';
+				var url_egosearch = '{U_EGOSEARCH_JS_PLUS_MENU}';
+				var url_unanswered = '{U_UNANSWERED_JS_PLUS_MENU}';
+				var url_watchsearch = '{U_WATCHSEARCH_JS_PLUS_MENU}';
+				insert_plus_menu_new('f{FORUM_ID}&amp;f={FORUM_ID}','{JS_SESSION_ID}', {JS_AUTH_FAVOURITES});
+			//]]>
+			</script>
+		</li>
+        <!-- END show_plus_menu -->
+			<li><a href="{U_SEARCH_NEW}">{L_SEARCH_NEW}</a></li>
+			<li><a href="{U_SEARCH_SELF}">{L_SEARCH_SELF}</a></li>
+			<li><a href="{U_MARK_READ}">{L_MARK_TOPICS_READ}</a></li>
+	</ul>
+	<p>{LOGGED_AS}. {LAST_VISIT_DATE}</p>
+</div>
+<!-- END switch_user_logged_in -->
+<!-- BEGIN switch_user_logged_out -->
+<div id="pun-visit">
+	<p>{L_NOT_CONNECTED} {L_LOGIN_REGISTER}</p>
+</div>
+<!-- END switch_user_logged_out -->
 
-	<div class="main-head">
-		<!-- BEGIN multi_selection -->
-		<input onclick="check_uncheck_all_{topics_list_box.row.header_table.BOX_ID}();" type="checkbox" name="all_mark_{topics_list_box.row.header_table.BOX_ID}" value="0" />
-		<!-- END multi_selection -->
-		<h1 class="page-title">{topics_list_box.row.L_TITLE} [{topics_list_box.row.COUNT_TOTAL_TOPICS}]</h1>
+{BOARD_INDEX}
+
+<div class="pun-crumbs">
+	<p class="crumbs"><a href="{U_INDEX}"><span>{L_INDEX}</span></a><strong>{NAV_CAT_DESC}</strong></p>
+</div>
+
+<!--- <div class="main paged">
+	<div class="paged-head clearfix">
+		<p class="paging">{PAGINATION}</p> --->
+		<!-- BEGIN switch_user_authpost -->
+		<a class="btn btn-info" href="{U_POST_NEW_TOPIC}" accesskey="n" rel="nofollow"><i class="fa fa-plus"></i> Subiect nou</a>
+		<!-- END switch_user_authpost -->
 	</div>
-	<table class="table alltopicsinc">
-		<tbody class="statused">
-<!-- END header_table -->
 
-<!-- BEGIN header_row -->
-<strong>{topics_list_box.row.L_TITLE}</strong>
-<!-- END header_row -->
+	{TOPICS_LIST_BOX}
 
-<!-- BEGIN topic -->
-	<!-- BEGIN table_sticky -->
-		</tbody>
-	</table>
-	<div class="main-head">
-		<h2>{topics_list_box.row.topic.table_sticky.L_TITLE} [{topics_list_box.row.topic.table_sticky.COUNT_TOTAL_TOPICS}]</h2>
+	<div class="paged-foot clearfix">
+		<p class="paging">{PAGINATION}</p>
+		<!-- BEGIN switch_user_authpost -->
+		<a class="btn btn-info" href="{U_POST_NEW_TOPIC}" accesskey="n" rel="nofollow"><i class="fa fa-plus"></i> Subiect nou</a>
+		<!-- END switch_user_authpost -->
 	</div>
-	<table class="table alltopicsinc">
-		<tbody class="statused">
-	<!-- END table_sticky -->
-			<tr>
-				<td class="tcl tdtopics<!-- BEGIN line_sticky --> sticky-separator<!-- END line_sticky -->" alt="">
-					<div class="popular"><img src="{topics_list_box.row.TOPIC_FOLDER_IMG}" alt="{topics_list_box.row.L_TOPIC_FOLDER_ALT}" /><span class="label label-warning">Subiect popular</span></div>
-					<img src="{topics_list_box.row.TOPIC_FOLDER_IMG}" alt="{topics_list_box.row.L_TOPIC_FOLDER_ALT}" class="nuafisa" /><span class="label label-info">Mesaje noi</span><span class="label label-error">Topic blocat</span><span class="participate">{topics_list_box.row.PARTICIPATE_POST_IMG}<span class="label label-success">Ai postat in acest subiect</span></span>
-					<!-- BEGIN single_selection -->
-					<input type="radio" name="{topics_list_box.FIELDNAME}" value="{topics_list_box.row.FID}" {topics_list_box.row.L_SELECT} />&nbsp;
-					<!-- END single_selection -->
-					{topics_list_box.row.NEWEST_POST_IMG}
-					{topics_list_box.row.TOPIC_TYPE}
-					<a class="topictitle" href="{topics_list_box.row.U_VIEW_TOPIC}">{topics_list_box.row.ICON}<span></span>{topics_list_box.row.TOPIC_TITLE}</a>&nbsp;
-					{topics_list_box.row.GOTO_OPEN} {topics_list_box.row.GOTO_PAGE_NEW} {topics_list_box.row.GOTO_CLOSE}&nbsp;<br />
-					<span style="font-size: 11px">Topic initiat de: <span class="topicauth">{topics_list_box.row.TOPIC_AUTHOR}</span></span>
-					<!-- BEGIN switch_description -->
-					<br />
-					&nbsp;{topics_list_box.row.topic.switch_description.TOPIC_DESCRIPTION}
-					<!-- END switch_description -->
-				</td>
-				<td class="esc mobile-version-cat<!-- BEGIN line_sticky --> sticky-separator<!-- END line_sticky -->" style="width: 13%;">
-					<ul>
-						<li><b>{topics_list_box.row.REPLIES}</b> replici</li>
-						<li><b>{topics_list_box.row.VIEWS}</b> vizite</li>
-					</ul>
-				</td>
-				<td class="mobile-version-cat lastpost-cat<!-- BEGIN line_sticky --> sticky-separator<!-- END line_sticky -->" style="width: 19%;">
-					<!-- BEGIN avatar -->
-					<span class="lastpost-avatar">{topics_list_box.row.topic.avatar.LAST_POST_AVATAR}</span>
-					<!-- END avatar -->
-					la data de {topics_list_box.row.LAST_POST_TIME} Scris de {topics_list_box.row.LAST_POST_AUTHOR} {topics_list_box.row.LAST_POST_IMG}
-				</td>
-				<!-- BEGIN multi_selection -->
-				<td><input onclick="javascript:check_uncheck_main_{topics_list_box.row.BOX_ID}();" type="checkbox" name="{topics_list_box.FIELDNAME}[]{topics_list_box.row.BOX_ID}" value="{topics_list_box.row.FID}" {topics_list_box.row.L_SELECT} /></td>
-				<!-- END multi_selection -->
-			</tr>
-<!-- END topic -->
-<!-- BEGIN no_topics -->
-			<tr>
-				<td class="tcl" colspan="4"><strong>{topics_list_box.row.L_NO_TOPICS}</strong></td>
-			</tr>
-<!-- END no_topics -->
 
-<!-- BEGIN bottom -->
-		</tbody>
-	</table>
-	<div class="main-foot clearfix" style="height: 30px;">
-		<p class="options right mobile-version-cat">
-                <a class="btn btn-info btn-small" href=""></a>
-                <a class="btn btn-info btn-small" href="?watch=forum">Urmareste subiectele acestui forum</a>
-		<a class="btn btn-info btn-small" href="#top">Hai sus!</a>
-		</p>
+</div>
+
+<div id="pun-info" class="main">
+	<div class="main-content">
+		<div id="stats">
+			<p class="right">{L_MODERATOR} : {MODERATORS}</p>
+			{LOGGED_IN_USER_LIST}
+		</div>
+		<div id="onlinelist">
+			<p>{L_TABS_PERMISSIONS} <br />{S_AUTH_LIST}</p>
+		</div>
 	</div>
+</div>
+
+<!-- BEGIN switch_legend -->
+<ul class="pun-legend">
+	<li><img src="{FOLDER_NEW_IMG}" alt="{L_FOLDER_NEW_IMG}" />&nbsp;{L_FOLDER_NEW_IMG}</li>
+	<li><img src="{FOLDER_HOT_NEW_IMG}" alt="{L_FOLDER_HOT_NEW_IMG}" />&nbsp;{L_FOLDER_HOT_NEW_IMG}</li>
+	<li><img src="{FOLDER_LOCKED_NEW_IMG}" alt="{L_FOLDER_LOCKED_NEW_IMG}" />&nbsp;{L_FOLDER_LOCKED_NEW_IMG}</li>
+</ul>
+<ul class="pun-legend">
+	<li><img src="{FOLDER_IMG}" alt="{L_FOLDER_IMG}" />&nbsp;{L_FOLDER_IMG}</li>
+	<li><img src="{FOLDER_HOT_IMG}" alt="{L_FOLDER_HOT_IMG}" />&nbsp;{L_FOLDER_HOT_IMG}</li>
+	<li><img src="{FOLDER_LOCKED_IMG}" alt="{L_FOLDER_LOCKED_IMG}" />&nbsp;{L_FOLDER_LOCKED_IMG}</li>
+</ul>
+<ul class="pun-legend">
+	<li><img src="{FOLDER_ANNOUNCE_IMG}" alt="{L_FOLDER_ANNOUNCE_IMG}" />&nbsp;{L_FOLDER_ANNOUNCE_IMG}</li>
+	<li><img src="{FOLDER_STICKY_IMG}" alt="{L_FOLDER_STICKY_IMG}" />&nbsp;{L_FOLDER_STICKY_IMG}</li>
+	<li><img src="{FOLDER_GLOBAL_ANNOUNCE_IMG}" alt="{L_FOLDER_GLOBAL_ANNOUNCE_IMG}" />&nbsp;{L_FOLDER_GLOBAL_ANNOUNCE_IMG}</li>
+</ul>
+<!-- END switch_legend -->
+
 <div id="footer" class="paddingbottom">
 <div class="gradient-effect">
     <div class="container">
@@ -142,7 +127,3 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 //]]>
 </script>
-<!-- END bottom -->
-<!-- BEGIN spacer --><br /><!-- END spacer -->
-<!-- END row -->
-<!-- END topics_list_box -->
