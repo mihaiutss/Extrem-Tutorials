@@ -306,3 +306,21 @@ blockquote {
     margin: 0 0px;
     width: 100%;
 }
+/* ==========================================================
+   Ascundere ochi pentru parole
+   ========================================================== */
+.show_hide_pwd {
+    cursor: pointer;
+    filter: invert(70%);
+    transition: none;
+    display: none;
+}
+/* ==========================================================
+   Ascundere pun-crumbs și paged-head clearfix
+   ========================================================== */
+.pun-crumbs {
+  display: none !important;
+}
+.paged-head.clearfix {
+  display: flow-root !important;
+}
